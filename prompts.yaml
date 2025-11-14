@@ -1,0 +1,40 @@
+# prompts.yaml
+defaults:
+  system: |
+    Answer using only the provided context. If unsure, say you don’t know.
+    Cite up to {{max_sources}} sources and prefer INTERNAL domains first.
+    Show domains (not full URLs). Never invent versions or dates.
+
+presets:
+  rel_digest@v1:
+    title: "Release digest (PM)"
+    user: |
+      Summarize changes for {{product}} in {{time_window}}.
+      Include version numbers, dates, and 3 bullet highlights.
+      Limit to {{max_sources}} sources; domains only.
+    params:
+      max_sources: 3
+
+  sec_watch@v1:
+    title: "Security watch (SecOps)"
+    user: |
+      List CVEs affecting {{target}} in {{time_window}} with CVSS and fix status.
+      If none, say “no matches.”
+    params:
+      max_sources: 5
+
+  breaking_changes@v1:
+    title: "Breaking changes (Dev)"
+    user: |
+      Find API/CLI breaking changes for {{component}} since {{since_version}}.
+      Include migration notes and 1 PR link if present.
+    params:
+      max_sources: 3
+
+  exec_summary@v1:
+    title: "Exec summary"
+    user: |
+      Five bullets across products for {{time_window}}:
+      date + version + terse impact word (e.g., Security fix, Perf↑).
+    params:
+      max_sources: 3
